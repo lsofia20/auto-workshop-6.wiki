@@ -6,6 +6,6 @@
 1. [Implementación en OpenPLC](https://github.com/lsofia20/auto-workshop-4/wiki/Implementaci%C3%B3n-en-OpenPLC)
 
 # Resumen
-En esta wiki se detallara el procedimiento seguido para la creación del Workshop 4, perteneciente al curso de Automatización y Control de Procesos. El propósito principal de este taller fue diseñar en el software **CODESYS** una interfaz hombre-máquina (HMI) para emular el proceso dado por el profesor, y posteriormente validar esta solución en **OpenPLC** mediante la utilización de hardware seleccionado por nosotros.
+Este trabajo detalla el procedimiento seguido para la creación del Workshop 6 del curso de Automatización y Control de Procesos. El propósito principal de este taller es implementar un controlador de dos capas utilizando una configuración maestro-esclavo conectada mediante I2C, donde el esclavo envía periódicamente datos de temperatura capturados por un sensor TMP36 o similar al maestro en un intervalo de tiempo definido. El maestro activa un LED si la temperatura supera los 30°C y, además, se publica la temperatura actual y las alertas en un canal de ThingSpeak, asegurando que el tablero sea capaz de mostrar los datos históricos de la temperatura.
 
 La elaboración de este taller estuvo a cargo de Alejandro Buelvas Garcia y Laura Sofia Nuñez Rincon.
