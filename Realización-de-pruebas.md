@@ -1,7 +1,9 @@
 # Tabla de contenido
-1. Prueba
+1. [Implementación en Tinkercad]()
 
 ***
+
+# Implementación en Tinkercad
 
 <div align="center">
   <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
