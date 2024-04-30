@@ -29,7 +29,7 @@ Ahora bien, para entender el funcionamiento del sensor LM35 y así poder obtener
 
 Ahora bien, dado que Arduino lee valores analógicos en un rango de 0 a 1023, donde 0 representa 0V y 1023 representa el voltaje de referencia, que en nuestro caso son 5V, podemos determinar el voltaje en la entrada analógica multiplicando el valor leído por $`\frac{5}{1024}`$, o sea, 0.0048V de precisión. Este valor de voltaje se convierte luego a grados centígrados. Ya sabemos que 1 °C equivale a 10 mV (0.01V), por lo que dividimos el voltaje obtenido entre 0.01 para obtener la temperatura en grados Celsius. Por lo tanto, la fórmula para obtener la temperatura en grados Celsius a partir de la salida analógica es:
 
-$$t=\frac{\left(\frac{x\cdot \:5}{1024}\right)}{0.01}$$
+$$t=\frac{\left(\frac{5x}{1024}\right)}{0.01}$$
 
 Lo cual resulta equivalente a:
 
