@@ -10,7 +10,9 @@ Este trabajo detalla el procedimiento seguido para la creación del Workshop 6 d
 La elaboración de este taller estuvo a cargo de Alejandro Buelvas Garcia y Laura Sofia Nuñez Rincon.
 
 # Materiales requeridos
-Para los materiales necesarios, se requerían dos tarjetas microcontroladoras, por lo que optamos por utilizar dos placas Arduino. Sin embargo, debido a la falta de disponibilidad de una placa Arduino con módulo de WiFi integrado, se determinó que la transmisión de datos a la nube de ThingSpeak se llevaría a cabo mediante una lectura del puerto serial y un script implementado en Python 3 en un ordenador con conexión a internet, aspecto que será detallado posteriormente. Asimismo, se incorporó un sensor de temperatura tipo LM35 en el diseño del proyecto. Teniendo en cuenta lo anterior, la tabla de materiales sería la siguiente:
+Para los materiales necesarios, se requerían dos tarjetas microcontroladoras, por lo que optamos por utilizar dos placas Arduino. Sin embargo, debido a la falta de disponibilidad de una placa Arduino con módulo de WiFi integrado, se determinó que la transmisión de datos a la nube de ThingSpeak se llevaría a cabo mediante una lectura del puerto serial y un script implementado en Python 3 en un ordenador con conexión a internet, aspecto que será detallado posteriormente. Asimismo, se incorporó un sensor de temperatura tipo LM35 en el diseño del proyecto. 
+
+Teniendo en cuenta lo anterior, la tabla de materiales sería la siguiente:
 
 | Material | Descripción | Cantidad |
 |-----------|-----------|-----------|
