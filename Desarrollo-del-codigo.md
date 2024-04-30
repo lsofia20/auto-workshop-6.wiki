@@ -145,7 +145,7 @@ API_ESCRITURA = decouple.config("API_ESCRITURA")
 canal_thingspeak = thingspeak.Channel(id=ID_CANAL, api_key=API_ESCRITURA)
 ```
 
-Ahora procedemos a configurar la comunicación serial. Especificamos el puerto al que está conectada la tarjeta Maestro, en este caso, el puerto COM5. Acto seguido, establecemos la misma velocidad que se utiliza por defecto en Arduino y definimos un timeout de 1 segundo para la comunicación serial.
+Ahora procedemos a configurar la comunicación serial. Especificamos el puerto al que está conectada la tarjeta Maestro, en este caso, el puerto COM5. Acto seguido, establecemos la misma velocidad que se utiliza por defecto en Arduino y definimos un tiempo de espera de 1 segundo para la comunicación serial.
 
 ```python
 PUERTO = "COM5"
@@ -154,28 +154,21 @@ TIMEOUT = 1
 puerto_serial = serial.Serial(PUERTO, VELOCIDAD, timeout=TIMEOUT)
 ```
 
-```
-# Iniciar el programa
-try:
-    # Inicializar la comunicación serial y con la API
-    puerto_serial = serial.Serial(PUERTO, VELOCIDAD, timeout=TIMEOUT)
-    canal_thingspeak = thingspeak.Channel(id=ID_CANAL, api_key=API_ESCRITURA)
-    while True:
-        # Leer los datos del puerto serial
-        datos = puerto_serial.readline().decode().strip()
+Vamos a emplear un bucle `while` para leer continuamente los datos. Cada línea recibida por la comunicación del puerto serial se decodificará y limpiará para conservar únicamente el valor numérico correspondiente a la temperatura. Es importante validar la integridad de estos datos, ya que a veces la línea puede estar vacía. En Python, una línea vacía se representa como `None`, lo cual evaluado como un booleano es `False`. Por lo tanto, si los datos no están vacíos, se enviarán al canal de ThingSpeak utilizando la función `update()`, la cual incluye el ID de los datos definidos para el canal (en este caso, el primer y unico valor definido) y los datos que queremos enviar al panel de control.
 
-        # Verificar si se recibieron datos válidos
-        if datos:
-            # Enviar los datos al canal de ThingSpeak
-            canal_thingspeak.update({1: datos})
-            print("Datos enviados a ThingSpeak:", datos)
-except KeyboardInterrupt:
-    # Manejar la finalizacion del programa
-    print("Programa interrumpido por el usuario.")
-except Exception as error:
-    # Manejar cualquier otro error que ocurra durante la ejecución
-    print(f"Se produjo un error: {error}.")
-finally:
-    # Cerrar la conexión con el puerto serial
-    puerto_serial.close()
+```python
+while True:
+    # Leer los datos del puerto serial
+    datos = puerto_serial.readline().decode().strip()
+
+    # Verificar si se recibieron datos válidos
+    if datos:
+        # Enviar los datos al canal de ThingSpeak
+        canal_thingspeak.update({1: datos})
+```
+
+Por último, al finalizar el programa, es crucial cerrar correctamente la comunicación serial para prevenir posibles inconvenientes futuros.
+
+```python
+puerto_serial.close()
 ```
