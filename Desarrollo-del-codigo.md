@@ -6,10 +6,97 @@
 ***
 
 # Manejo de la tarjeta Esclavo
-Prueba
+```cpp
+// Librerias necesarias
+#include <Wire.h>
+
+// Constantes
+const int CANAL_COMUNICACION = 8;
+const int CANTIDAD_DECIMALES = 2;
+const int CANTIDAD_BYTES = 7;
+const int PIN_SENSOR = A0;
+const int TIEMPO_ESPERA = 1000;
+const int MAX_VOLTAJE = 5;
+const int MAX_ANALOGICO = 1023;
+const int VALOR_AJUSTE = 100;
+
+// Variables
+char valor_bytes[CANTIDAD_BYTES];
+
+// Función de inicialización
+void setup() {
+  // Inicializar la comunicación I2C
+  Wire.begin(CANAL_COMUNICACION);
+  Wire.onRequest(enviar_datos);
+  
+  // Inicializar el puerto serial para mensajes de depuración
+  Serial.begin(9600);
+  Serial.println("Iniciando envío de datos...");
+}
+
+// Función para manejar cuando se solicitan datos
+void enviar_datos() {
+  // Leer el valor del sensor analógico y convertirlo a temperatura
+  int valor_analogico = analogRead(PIN_SENSOR);
+  float temperatura = (valor_analogico * MAX_VOLTAJE * VALOR_AJUSTE) / MAX_ANALOGICO;
+    
+  // Mostrar los datos enviados en el puerto serial
+  Serial.println("Datos enviados: " + String(temperatura));
+  
+  // Convertir la temperatura a formato de bytes y enviarla por I2C
+  dtostrf(temperatura, CANTIDAD_BYTES, CANTIDAD_DECIMALES, valor_bytes);
+  Wire.write(valor_bytes);
+}
+
+// Función para manejar el bucle principal
+void loop() {
+  delay(TIEMPO_ESPERA);
+}
+```
 
 # Manejo de la tarjeta Maestro
-Prueba
+```cpp
+// Librerias necesarias
+#include <Wire.h>
+
+// Definición de constantes
+const int CANAL_COMUNICACION = 8;
+const int CANTIDAD_BYTES = 7;
+const int PIN_LED = 13;
+const int TIEMPO_ESPERA = 1000;
+const int LIMITE_TEMPERATURA = 30;
+
+// Función de inicialización
+void setup() {
+  Wire.begin();
+  Serial.begin(9600);
+  pinMode(PIN_LED , OUTPUT); 
+}
+
+// Función principal
+void loop() {
+  // Solicitar los datos al dispositivo esclavo
+  Wire.requestFrom(CANAL_COMUNICACION, CANTIDAD_BYTES);
+
+  // Recolectar los datos recibidos
+  String temperatura = "";
+  while (Wire.available()) {
+    char byte = Wire.read();
+    temperatura += byte;
+  }
+  
+  // Comprobar si la temperatura es alta
+  if (temperatura.toInt() > LIMITE_TEMPERATURA) {
+    digitalWrite(PIN_LED , HIGH);
+  } else {
+    digitalWrite(PIN_LED , LOW);
+  }
+
+  // Enviar los datos al puerto serial
+  Serial.println(temperatura);
+  delay(TIEMPO_ESPERA);
+}
+```
 
 # Envío de los datos a la nube
 ```python
