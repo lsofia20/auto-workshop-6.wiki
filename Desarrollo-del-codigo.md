@@ -38,6 +38,7 @@ $$t=\frac{\left(5x\cdot 100\right)}{1024}$$
 Por lo que nuestro codigo se veria de la siguiente forma:
 ```cpp
 // Constantes
+const int CANAL_COMUNICACION = 8;
 const int CANTIDAD_DECIMALES = 2;
 const int CANTIDAD_BYTES = 7;
 const int PIN_SENSOR = A0;
