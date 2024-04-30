@@ -12,4 +12,4 @@ Para este proyecto, nuestra investigación se centró en la transmisión de dato
 <p>Video 1. I2C Part 1 - Build a I2C Sensor. Tomado de <a href="https://www.youtube.com/watch?v=PnG4fO5_vU4">DroneBot Workshop, 2019</a>.</p>
 </div>
 
-Este video nos ayudó a comprender que la transmisión de datos no es tan simple como enviar datos al puerto serial directamente desde las funciones `loop()` o `setup()`. En realidad, el proceso opera mediante eventos. Por lo tanto, es necesario configurar un evento `onRequest` para cuando el Maestro solicite datos al abrir la conexión con el Esclavo.
+Este video nos ayudó a entender que la transmisión de datos para este caso no es tan simple como en el caso del puerto serial, en el cual solo es necesario enviarlos directamente desde las funciones `loop()` o `setup()`. En realidad, el proceso opera mediante eventos. Por lo tanto, es necesario configurar un evento `onRequest()` para que la tarjeta Maestro solicite datos al abrir la conexión con la tarjeta Esclavo. Es en este evento donde se deben tomar los datos de temperatura.
