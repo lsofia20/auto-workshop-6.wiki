@@ -1,6 +1,6 @@
 # Tabla de contenido
-1. [Manejo de la tarjeta Esclavo](#revisión-de-trabajos-similares)
-1. [Manejo de la tarjeta Maestro](#diseño-de-la-solución)
+1. [Manejo de la tarjeta Esclavo](#manejo-de-la-tarjeta-esclavo)
+1. [Manejo de la tarjeta Maestro](#manejo-de-la-tarjeta-maestro)
 1. [Envío de los datos a la nube](#diseño-de-la-solución)
 
 ***
