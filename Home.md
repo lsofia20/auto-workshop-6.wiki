@@ -14,6 +14,7 @@ Para los materiales necesarios, se requerían dos tarjetas microcontroladoras, p
 
 | Material | Descripción | Cantidad |
 |-----------|-----------|-----------|
-| Valor 1   | Valor 2   | Valor 3   |
-| Valor 4   | Valor 5   | Valor 6   |
-| Valor 7   | Valor 8   | Valor 9   |
+| Arduino Uno R3 | Tarjeta microcontroladora | 2 |
+| Sensor LM35DZ | Sensor analógico de temperatura | 1 |
+| LED de 5 mm | Bombillo LED para indicar la temperatura límite excedida | 1 |
+| Resistencia de 180 Ω | Resistencia utilizada para limitar la corriente del LED | 1 |
