@@ -8,7 +8,7 @@
 Dado que no contábamos con acceso a una Arduino Uno WiFi ni a un Arduino WiFi Shield, nos vimos en la necesidad de desarrollar un código en Python para ser ejecutado en el ordenador que suministraría energía a la Arduino a través del cable USB. Teniendo esto en cuenta, implementamos tres códigos distintos: uno para el dispositivo esclavo, otro para el dispositivo maestro y un tercero encargado de leer los datos del maestro y enviarlos al canal de ThingSpeak utilizando su API.
 
 # Manejo de la tarjeta Esclavo
-Para facilitar la comunicación entre los dispositivos, empleamos la biblioteca `Wire.h`, la cual gestiona las conexiones I²C. Dado que estábamos trabajando con el dispositivo esclavo, era necesario configurar el canal de comunicación en la función `setup()`. Optamos por asignar una dirección de 8 al dispositivo esclavo para evitar posibles conflictos con otros canales preconfigurados.
+Para facilitar la comunicación entre los dispositivos, empleamos la biblioteca `Wire.h`, la cual gestiona las conexiones I²C. Dado que estábamos trabajando con el dispositivo esclavo, era necesario configurar el canal de comunicación en la función `setup()`. Finalmente, optamos por asignar una dirección de 8 al dispositivo esclavo.
 
 ```cpp
 // Importar la biblioteca
@@ -22,6 +22,13 @@ void setup() {
   Wire.begin(CANAL_COMUNICACION);
 }
 ```
+
+Ahora bien, tal como se menciono previamente, para poder transmitir los datos, primero se dbee esperar a que un dispositivo solicite datos por el canal, pero dado a que no se sabe cuando puede suceder esto, se debe hacer por medio de un evento request, por lo que creamos una funcion enviar_datos la cual sera llamada en el momebnto en el que la tarjeta Esclavo encuientre que se solicito un requets de los datos, y sera esta funcion la que, cada vez que se soliciten los datos, se leera el valor del sensor analogico.
+
+Pero hay que tener en cuenta como funciona nuestro sensor LM35, por lo que decidimos investigar en internet y en el ficha tecnica de este sensor para comprender los valores que arroja. En esto encontramos el [podcast](https://programarfacil.com/podcast/48-sensor-de-temperatura-en-arduino/) realizado por Luis del Valle Hernández, en donde se habla de los Sensores de temperatura en Arduino, el cual nos indica que el sensor está calibrado en grados centígrados con lo cual no hará falta realizar ninguna transformación si queremos saber la temperatura en estas unidades. La segunda línea nos viene a decir que los cambios de temperatura son lineales con un factor de escala de 10mV por grado centígrado es decir, para 1 ºC tendremos una tensión de 10 mV. Ademas, dice que el rango completo de temperaturas de -55 ºC a 150 ºC. Esto quiere decir que a -55 ºC tendremos -550 mV y a 150 ºC tendremos 1.500 mV. Ademas, teniendo en cuenta que Arduino al leer un valor analogo de uno de sus pines puede arrojar cualquier valro de 0 a 1023, donde 0 indica que se estan leyendo 0V y si tenemos 5V o 3.3V nos dará 1023. Por lo tanto si queremos saber que voltaje tenemos en la entrada analógica solo debemos de multiplicar por 5/1024 (0.0048V de precisión). Esto nos da el voltaje de nuestro sensor, ahora hay que transformar los voltios en grados. Ya hemos averiguado, gracias a la ficha técnica, que 1ºC equivale a 10mV (0.01V) por lo tanto solo debemos de dividir el valor de voltaje obtenido antes entre 0.01 y nos dará la temperatura. Teniendo eso en cuenta, la formula para poder ovbtener una temperatura en grados celsius desde la salida analogica resulta como:
+
+Temperatura = \frac{\left(\frac{x\cdot \:5}{1024}\right)}{0.01} 
+Temperatura = x\cdot \:5\cdot \frac{100}{1024}
 
 ```cpp
 // Librerias necesarias
