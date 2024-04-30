@@ -132,20 +132,29 @@ void loop() {
 Para el código de Python, necesitamos varias bibliotecas, incluidas PySerial para la comunicación a través del puerto serial, Python Decouple para gestionar las credenciales de la API de forma que podamos subir el código a GitHub sin comprometer su confidencialidad al almacenarlas en un archivo _.env_, y finalmente la biblioteca ThingSpeak para gestionar la comunicación con la API de manera sencilla y rápida. Puedes encontrar estas bibliotecas y sus versiones en el archivo [requisitos.txt](https://github.com/lsofia20/auto-workshop-6/blob/4fae4be4f7bcd14bfb04b33c513503f208f0e237/python/requisitos.txt).
 
 ```python
-# Importar las bibliotecas necesarias
 import serial
 import decouple
 import thingspeak
+```
 
-# Configuración de las credenciales de ThingSpeak
+Con estas librerías instaladas, configuramos inicialmente la conexión con la API. Utilizamos Python Decouple para leer el archivo _.env_ y almacenar las variables como variables de entorno, donde incluimos el ID del canal creado en ThingSpeak y la llave para permitir la escritura de datos en dicho canal. Estas variables serán accedidas por la librería.
+
+```python
 ID_CANAL = decouple.config("ID_CANAL")
 API_ESCRITURA = decouple.config("API_ESCRITURA")
+canal_thingspeak = thingspeak.Channel(id=ID_CANAL, api_key=API_ESCRITURA)
+```
 
-# Configuración del puerto serial
-PUERTO = "/dev/ttyACM0"
+Ahora procedemos a configurar la comunicación serial. Especificamos el puerto al que está conectada la tarjeta Maestro, en este caso, el puerto COM5. Acto seguido, establecemos la misma velocidad que se utiliza por defecto en Arduino y definimos un timeout de 1 segundo para la comunicación serial.
+
+```python
+PUERTO = "COM5"
 VELOCIDAD = 9600
 TIMEOUT = 1
+puerto_serial = serial.Serial(PUERTO, VELOCIDAD, timeout=TIMEOUT)
+```
 
+```
 # Iniciar el programa
 try:
     # Inicializar la comunicación serial y con la API
