@@ -19,3 +19,5 @@ Para los materiales necesarios, se requerían dos tarjetas microcontroladoras, p
 | Sensor LM35DZ | Sensor analógico de temperatura | 1 |
 | LED de 5 mm | Bombillo LED para indicar la temperatura límite excedida | 1 |
 | Resistencia de 180 Ω | Resistencia utilizada para limitar la corriente del LED | 1 |
+| Protoboard | Placa de prototipado para realizar las conexiones del circuito | 1 |
+
