@@ -16,7 +16,6 @@ Para facilitar la comunicación entre los dispositivos, empleamos la biblioteca 
 const int CANAL_COMUNICACION = 8;
 
 void setup() {
-  // Inicializar la comunicación I2C
   Wire.begin(CANAL_COMUNICACION);
 }
 ```
