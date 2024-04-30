@@ -129,7 +129,7 @@ void loop() {
 ```
 
 # Envío de los datos a la nube
-Se encuentra en el archivo `[requisitos.txt](https://github.com/lsofia20/auto-workshop-6/blob/4fae4be4f7bcd14bfb04b33c513503f208f0e237/python/requisitos.txt)`
+Se encuentra en el archivo [`requisitos.txt`](https://github.com/lsofia20/auto-workshop-6/blob/4fae4be4f7bcd14bfb04b33c513503f208f0e237/python/requisitos.txt)
 
 ```python
 # Importar las bibliotecas necesarias
