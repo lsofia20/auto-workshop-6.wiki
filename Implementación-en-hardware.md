@@ -11,9 +11,9 @@ La siguiente imagen presenta las dos tarjetas Arduino Uno, cada una ejecutando s
   <p>Figura 1. Hardware real.</p>
 </div>
 
-El sensor LM35 fue conectado al pin A0 de la tarjeta Arduino designada como esclava, mientras que el LED fue conectado al pin 13 de la tarjeta Arduino designada como maestro. En este caso, no fue posible hallar un método confiable para incrementar la temperatura del sensor. Por lo tanto, con el fin de demostrar el funcionamiento del LED, se ajustó el código para que este se active al recibir lecturas superiores a 25°C.
+El sensor LM35 se ha conectado al pin A0 de la tarjeta Arduino designada como esclava, mientras que el LED se ha conectado al pin 13 de la tarjeta Arduino designada como maestra. Lamentablemente, no hemos podido encontrar un método confiable para aumentar la temperatura del sensor. Sospechamos que los sensores que compramos podrían estar defectuosos, ya que varios compañeros que adquirieron sensores en el mismo lugar experimentaron problemas similares. Los sensores oscilan solo en un rango de $`15`$ a $`20`$ grados y, sin importar lo que intenten, la temperatura nunca supera los $`25`$ grados. En algunos casos, incluso el sensor da lecturas de 0 grados. Por lo tanto, para demostrar el funcionamiento del LED, hemos ajustado el código para que se active cuando se reciban lecturas superiores a $`24 °C`$.
 
 <div align="center">
   <img src="https://github.com/lsofia20/auto-workshop-6/blob/7adc8eb1f01d89b6fdbf4032263d12434d58bc94/media/hardware%202.png" width="550"/>
-  <p>Figura 2. Hardware real - LED encendido.</p>
+  <p>Figura 2. Hardware real al momento de detectarse una temperatura superior a 24 °C.</p>
 </div>
