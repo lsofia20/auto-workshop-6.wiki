@@ -35,6 +35,30 @@ Lo cual resulta equivalente a:
 
 $$t=5x\cdot \frac{100}{1024}$$
 
+Por lo que nuestro codigo se veria de la siguiente forma:
+```cpp
+// Configurar el canal de comunicación
+void setup() {
+  Wire.begin(CANAL_COMUNICACION);
+  Wire.onRequest(enviar_datos);
+}
+
+// Función para manejar cuando se solicitan datos
+void enviar_datos() {
+  // Leer el valor del sensor analógico y convertirlo a temperatura
+  int valor_analogico = analogRead(PIN_SENSOR);
+  float temperatura = (valor_analogico * MAX_VOLTAJE * VALOR_AJUSTE) / MAX_ANALOGICO;
+    
+  // Mostrar los datos enviados en el puerto serial
+  Serial.println("Datos enviados: " + String(temperatura));
+  
+  // Convertir la temperatura a formato de bytes y enviarla por I2C
+  dtostrf(temperatura, CANTIDAD_BYTES, CANTIDAD_DECIMALES, valor_bytes);
+  Wire.write(valor_bytes);
+}
+
+```
+
 ```cpp
 // Librerias necesarias
 #include <Wire.h>
