@@ -19,6 +19,6 @@ Gracias a esta información, pudimos comprender el proceso y las actividades nec
 # Diagrama de actividades
 
 <div align="center">
-  <img src="https://github.com/lsofia20/auto-workshop-6/blob/c9246c3dfec723a985f2280754c0175fa5d40427/media/actividades.png" width="320"/>
+  <img src="https://github.com/lsofia20/auto-workshop-6/blob/73efdf4c5a5f7464c1ed2777a8901c1726604709/media/actividades.png" width="320"/>
   <p>Figura 1. Diagrama de actividades.</p>
 </div>
