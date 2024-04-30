@@ -129,7 +129,7 @@ void loop() {
 ```
 
 # Envío de los datos a la nube
-Para el código de Python, necesitamos varias bibliotecas, incluidas PySerial para la comunicación a través del puerto serial, Python Decouple para gestionar las credenciales de la API de forma que podamos subir el código a GitHub sin comprometer su confidencialidad al almacenarlas en un archivo _.env_, y finalmente la biblioteca ThingSpeak para gestionar la comunicación con la API de manera sencilla y rápida. Puedes encontrar estas bibliotecas y sus versiones en el archivo [requisitos.txt](https://github.com/lsofia20/auto-workshop-6/blob/4fae4be4f7bcd14bfb04b33c513503f208f0e237/python/requisitos.txt).
+Para el código de Python, necesitamos varias bibliotecas, incluidas PySerial para la comunicación a través del puerto serial, Python Decouple para gestionar las credenciales de la API de forma que podamos subir el código a GitHub sin comprometer su confidencialidad al almacenarlas en un archivo _.env_, y finalmente la biblioteca ThingSpeak para gestionar la comunicación con la API de manera sencilla y rápida. Se pueden encontrar estas bibliotecas y sus versiones en el archivo [requisitos.txt](https://github.com/lsofia20/auto-workshop-6/blob/4fae4be4f7bcd14bfb04b33c513503f208f0e237/python/requisitos.txt).
 
 ```python
 import serial
