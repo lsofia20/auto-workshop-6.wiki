@@ -1,6 +1,6 @@
 # Tabla de contenido
 1. [Introducción](#resumen)
-1. 1. Sexo
+  1. Sexo
 1. [Introducción](https://github.com/lsofia20/auto-workshop-4/wiki/Introducci%C3%B3n)
 1. [Diseño del circuito](https://github.com/lsofia20/auto-workshop-4/wiki/Dise%C3%B1o-del-circuito)
 1. [Implementación en CODESYS](https://github.com/lsofia20/auto-workshop-4/wiki/Implementaci%C3%B3n-en-CODESYS)
