@@ -1,4 +1,4 @@
-1. # Tabla de contenido
+# Tabla de contenido
 1. [Introducción](#resumen)
 1. 1. Sexo
 1. [Introducción](https://github.com/lsofia20/auto-workshop-4/wiki/Introducci%C3%B3n)
