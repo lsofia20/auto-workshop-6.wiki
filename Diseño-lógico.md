@@ -13,3 +13,7 @@ Para este proyecto, nuestra investigación se centró en la transmisión de dato
 </div>
 
 Este video nos ayudó a entender que la transmisión de datos para este caso no es tan simple como en el caso del puerto serial, en el cual solo es necesario enviarlos directamente desde las funciones `loop()` o `setup()`. En realidad, el proceso opera mediante eventos. Por lo tanto, es necesario configurar un evento `onRequest()` para que la tarjeta Maestro solicite datos al abrir la conexión con la tarjeta Esclavo. Es en este evento donde se deben tomar los datos de temperatura.
+
+Gracias a esta información, pudimos comprender el proceso y las actividades necesarias para tomar y enviar datos correctamente de una Arduino a otra.
+
+# Diagrama de actividades
