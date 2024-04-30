@@ -1,6 +1,6 @@
 # Tabla de contenido
 1. [Revisión del marco teórico](#revisión-del-marco-teórico)
-1. [Diseño de la solución](#diseño-de-la-solución)
+1. [Diagrama de actividades](#diagrama-de-actividades)
 
 ***
 
