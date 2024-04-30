@@ -11,10 +11,13 @@ Dado que no contábamos con acceso a una Arduino Uno WiFi ni a un Arduino WiFi S
 Para facilitar la comunicación entre los dispositivos, empleamos la biblioteca `Wire.h`, la cual gestiona las conexiones I²C. Dado que estábamos trabajando con el dispositivo esclavo, era necesario configurar el canal de comunicación en la función `setup()`. Optamos por asignar una dirección de 8 al dispositivo esclavo para evitar posibles conflictos con otros canales preconfigurados.
 
 ```cpp
+// Importar la biblioteca
 #include <Wire.h>
 
+// Definir el canal de comunicación
 const int CANAL_COMUNICACION = 8;
 
+// Configurar el canal de comunicación
 void setup() {
   Wire.begin(CANAL_COMUNICACION);
 }
