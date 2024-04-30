@@ -8,6 +8,20 @@
 Dado que no contábamos con acceso a una Arduino Uno WiFi ni a un Arduino WiFi Shield, nos vimos en la necesidad de desarrollar un código en Python para ser ejecutado en el ordenador que suministraría energía a la Arduino a través del cable USB. Teniendo esto en cuenta, implementamos tres códigos distintos: uno para el dispositivo esclavo, otro para el dispositivo maestro y un tercero encargado de leer los datos del maestro y enviarlos al canal de ThingSpeak utilizando su API.
 
 # Manejo de la tarjeta Esclavo
+Para facilitar la comunicación entre los dispositivos, empleamos la biblioteca `Wire.h`, la cual gestiona las conexiones I²C. Dado que estábamos trabajando con el dispositivo esclavo, era necesario configurar el canal de comunicación en la función `setup()`. Optamos por asignar una dirección de 8 al dispositivo esclavo para evitar posibles conflictos con otros canales preconfigurados.
+
+```cpp
+#include <Wire.h>
+
+const int CANAL_COMUNICACION = 8;
+
+void setup() {
+  // Inicializar la comunicación I2C
+  Wire.begin(CANAL_COMUNICACION);
+  Wire.onRequest(enviar_datos);
+}
+```
+
 ```cpp
 // Librerias necesarias
 #include <Wire.h>
