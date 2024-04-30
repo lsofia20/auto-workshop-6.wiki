@@ -1,11 +1,11 @@
 # Tabla de contenido
-1. [Revisión del marco teórico](#revisión-de-trabajos-similares)
+1. [Revisión del marco teórico](#revisión-del-marco-teórico)
 1. [Diseño de la solución](#diseño-de-la-solución)
 
 ***
 
 # Revisión del marco teórico
-Para este proyecto, decidimos investigar sobre como podiamos enviar datos de una tarjeta Arduino a otra por medio de una conexion bus maestro-esclavo I²C. Para esto encontramos el Video 1, que explica toda la teoria, logica y hasta las conexiones y puertos que se debehn usar. 
+Para este proyecto, nuestra investigación se centró en la transmisión de datos entre dos tarjetas Arduino mediante la implementación de una conexión bus maestro-esclavo I²C. En nuestra indagación, hemos consultado el Video 1, el cual proporciona una exposición exhaustiva sobre la teoría, la lógica subyacente y los detalles prácticos, incluyendo las conexiones y los puertos pertinentes para llevar a cabo esta tarea.
 
 <div align="center">
 <a href="https://www.youtube.com/watch?v=PnG4fO5_vU4"><img src="https://img.youtube.com/vi/PnG4fO5_vU4/hqdefault.jpg" width="350"/></a>
