@@ -33,7 +33,7 @@ $$t=\frac{\left(\frac{5x}{1024}\right)}{0.01}$$
 
 Lo cual resulta equivalente a:
 
-$$t=5x\cdot \frac{100}{1024}$$
+$$t=5x\cdot 100 {1024}$$
 
 Por lo que nuestro codigo se veria de la siguiente forma:
 ```cpp
