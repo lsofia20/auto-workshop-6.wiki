@@ -25,7 +25,7 @@ void setup() {
 
 Por otro lado, para transmitir los datos, se aguarda a que un dispositivo solicite información mediante el canal de comunicación. Dado que el momento de la solicitud es impredecible, se emplea un evento de solicitud denominado `onRequest()`. Se crea una función llamada `enviar_datos()`, que se activa cuando la tarjeta Esclavo detecta una solicitud de datos. Esta función lee el valor del sensor analógico cada vez que se solicitan los datos. Además, es esencial considerar que los datos transmitidos no pueden ser simplemente números o decimales; deben estar formateados como bytes de una longitud predefinida. Por lo tanto, todos los datos obtenidos deben pasar por la función `dtostrf()`, la cual convierte una variable decimal en una cadena de texto con una cantidad específica de caracteres, en este caso, $`7`$ bytes, para asegurar la precisión de los decimales.
 
-Ahora bien, para entender el funcionamiento del sensor LM35 y así poder obtener con precisión los datos de temperatura, investigamos en internet y consultamos la [ficha técnica del dispositivo](https://www.ti.com/lit/ds/symlink/lm35.pdf). De esta manera descubrimos que el sensor está calibrado en grados centígrados, lo que significa que no es necesario aplicar ninguna transformación para obtener la temperatura en estas unidades. Además, encontramos información adicional en un [podcast](https://programarfacil.com/podcast/48-sensor-de-temperatura-en-arduino) presentado por Luis del Valle Hernández. En el podcast se explica que los cambios de temperatura son proporcionales y lineales, con un factor de escala de $`10 mV`$ por grado centígrado. El rango completo de temperaturas que puede medir va desde $`-55 °C`$ hasta $`150 °C`$. En otras palabras, a $`-55 °C`$ corresponde $`-550 mV`$, y a $`150 °C`$ corresponde $`1500 mV`$.
+Ahora bien, para entender el funcionamiento del sensor LM35 y así poder obtener con precisión los datos de temperatura, investigamos en internet y consultamos la [ficha técnica del dispositivo](https://www.ti.com/lit/ds/symlink/lm35.pdf). De esta manera descubrimos que el sensor está calibrado en grados centígrados, lo que significa que no es necesario aplicar ninguna transformación para obtener la temperatura en estas unidades. Además, encontramos información adicional en un [podcast presentado por Luis del Valle Hernández](https://programarfacil.com/podcast/48-sensor-de-temperatura-en-arduino). En el podcast se explica que los cambios de temperatura son proporcionales y lineales, con un factor de escala de $`10 mV`$ por grado centígrado. El rango completo de temperaturas que puede medir va desde $`-55 °C`$ hasta $`150 °C`$. En otras palabras, a $`-55 °C`$ corresponde $`-550 mV`$, y a $`150 °C`$ corresponde $`1500 mV`$.
 
 Ahora bien, dado que Arduino lee valores analógicos en un rango de $`0`$ a $`1023`$, donde $`0`$ representa $`0V`$ y $`1023`$ representa el voltaje de referencia, que en nuestro caso son $`5V`$, podemos determinar el voltaje en la entrada analógica multiplicando el valor leído por $`\frac{5}{1024}`$, o sea, 0.0048V de precisión. Este valor de voltaje se convierte luego a grados centígrados. Ya sabemos que $`1 °C`$ equivale a $`10 mV`$ o $`0.01V`$, por lo que dividimos el voltaje obtenido entre $`0.01`$ para obtener la temperatura en grados Celsius. Por lo tanto, la fórmula para obtener la temperatura en grados Celsius a partir de la salida analógica es:
 
@@ -76,24 +76,26 @@ void loop() {
 ```
 
 # Manejo de la tarjeta Maestro
+Para la tarjeta Maestro, la lógica del código mencionada anteriormente también se aplica. Comenzamos importando la librería `Wire.h` y configurando el canal de comunicación para que coincida con el del esclavo. Además, dado que queremos enviar los datos de la tarjeta Maestro a otro ordenador a través del puerto serial, configuramos la comunicación serial. Esto permitirá imprimir cada dato que llegue a la tarjeta Maestro en una nueva línea del puerto serial. Finalmente, configuramos el pin donde estará nuestro LED como una salida digital.
+
 ```cpp
-// Librerias necesarias
+// Importar la biblioteca
 #include <Wire.h>
 
-// Definición de constantes
+// Constantes
 const int CANAL_COMUNICACION = 8;
 const int CANTIDAD_BYTES = 7;
 const int PIN_LED = 13;
-const int TIEMPO_ESPERA = 1000;
-const int LIMITE_TEMPERATURA = 30;
 
 // Función de inicialización
 void setup() {
-  Wire.begin();
   Serial.begin(9600);
-  pinMode(PIN_LED , OUTPUT); 
+  pinMode(PIN_LED, OUTPUT); 
+  Wire.begin(CANAL_COMUNICACION);
 }
+```
 
+```cpp
 // Función principal
 void loop() {
   // Solicitar los datos al dispositivo esclavo
