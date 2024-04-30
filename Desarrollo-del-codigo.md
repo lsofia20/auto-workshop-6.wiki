@@ -35,7 +35,7 @@ Lo cual resulta equivalente a:
 
 $$t=\frac{\left(5x\cdot 100\right)}{1024}$$
 
-Por lo que nuestro codigo se veria de la siguiente forma:
+Por lo que nuestro código se vería de la siguiente forma:
 ```cpp
 // Constantes
 const int CANAL_COMUNICACION = 8;
@@ -56,7 +56,7 @@ void setup() {
 void enviar_datos() {
   // Leer el valor del sensor analógico y convertirlo a temperatura
   int valor_analogico = analogRead(PIN_SENSOR);
-  float temperatura = (valor_analogico * 5 * 100) / 1024;
+  float temperatura = (5 * valor_analogico  * 100) / 1024;
 
   // Convertir la temperatura a formato de bytes y enviarla por I2C
   dtostrf(temperatura, CANTIDAD_BYTES, CANTIDAD_DECIMALES, valor_bytes);
@@ -96,7 +96,13 @@ void setup() {
 }
 ```
 
+En contraste con la tarjeta Esclavo, nuestro código en la tarjeta Maestro debe trabajar dentro del bucle `loop()`, ya que se utilizan las funciones `requestFrom()`, donde definimos el canal de comunicación y la cantidad de bytes esperados para la comunicación, y `available()`, que indica si hay datos transmitiéndose o no. Por lo tanto, ejecutamos un bucle `while` que, mientras se estén recibiendo datos, agrupa los bytes que llegan por el canal de comunicación en una variable de texto. Una vez que todos los datos del valor de temperatura han llegado, verificamos si este valor cumple con el límite de temperatura. Si la temperatura supera los $`30 °C`$, encendemos el LED; de lo contrario, lo apagamos. Finalmente, imprimimos este valor en el puerto serial para su envío posterior a ThingSpeak.
+
 ```cpp
+// Constantes
+const int TIEMPO_ESPERA = 1000;
+const int LIMITE_TEMPERATURA = 30;
+
 // Función principal
 void loop() {
   // Solicitar los datos al dispositivo esclavo
