@@ -18,7 +18,6 @@ const int CANAL_COMUNICACION = 8;
 void setup() {
   // Inicializar la comunicación I2C
   Wire.begin(CANAL_COMUNICACION);
-  Wire.onRequest(enviar_datos);
 }
 ```
 
