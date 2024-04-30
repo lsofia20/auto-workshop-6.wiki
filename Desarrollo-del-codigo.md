@@ -23,7 +23,7 @@ void setup() {
 }
 ```
 
-Por otro lado, para transmitir los datos, se espera a que un dispositivo solicite información a través del canal. Dado que el momento de la solicitud es incierto, se utiliza un evento de solicitud `onRequest()`. Creamos una función llamada `enviar_datos()`, la cual se activa cuando la tarjeta Esclavo detecta una solicitud de datos. Esta función lee el valor del sensor analógico cada vez que se solicitan los datos.
+Por otro lado, para transmitir los datos, se aguarda a que un dispositivo solicite información mediante el canal de comunicación. Dado que el momento de la solicitud es impredecible, se emplea un evento de solicitud denominado `onRequest()`. Se crea una función llamada `enviar_datos()`, que se activa cuando la tarjeta Esclavo detecta una solicitud de datos. Esta función lee el valor del sensor analógico cada vez que se solicitan los datos. Además, es esencial considerar que los datos transmitidos no pueden ser simplemente números o decimales; deben estar formateados como bytes de una longitud predefinida. Por lo tanto, todos los datos obtenidos deben pasar por la función `dtostrf()`, la cual convierte una variable decimal en una cadena de texto con una cantidad específica de caracteres, en este caso, 7 bytes, para asegurar la precisión de los decimales.
 
 Ahora bien, para entender el funcionamiento del sensor LM35 y así poder obtener con precisión los datos de temperatura, investigamos en internet y consultamos la [ficha técnica del dispositivo](https://www.ti.com/lit/ds/symlink/lm35.pdf). De esta manera descubrimos que el sensor está calibrado en grados centígrados, lo que significa que no es necesario aplicar ninguna transformación para obtener la temperatura en estas unidades. Además, encontramos información adicional en un [podcast](https://programarfacil.com/podcast/48-sensor-de-temperatura-en-arduino) presentado por Luis del Valle Hernández. En el podcast se explica que los cambios de temperatura son proporcionales y lineales, con un factor de escala de 10 mV por grado centígrado. El rango completo de temperaturas que puede medir va desde -55 °C hasta 150 °C. En otras palabras, a -55 °C corresponde -550 mV, y a 150 °C corresponde 1500 mV.
 
@@ -37,6 +37,14 @@ $$t=5x\cdot \frac{100}{1024}$$
 
 Por lo que nuestro codigo se veria de la siguiente forma:
 ```cpp
+// Constantes
+const int CANTIDAD_DECIMALES = 2;
+const int CANTIDAD_BYTES = 7;
+const int PIN_SENSOR = A0;
+
+// Variables
+char valor_bytes[CANTIDAD_BYTES];
+
 // Configurar el canal de comunicación
 void setup() {
   Wire.begin(CANAL_COMUNICACION);
@@ -47,11 +55,8 @@ void setup() {
 void enviar_datos() {
   // Leer el valor del sensor analógico y convertirlo a temperatura
   int valor_analogico = analogRead(PIN_SENSOR);
-  float temperatura = (valor_analogico * MAX_VOLTAJE * VALOR_AJUSTE) / MAX_ANALOGICO;
-    
-  // Mostrar los datos enviados en el puerto serial
-  Serial.println("Datos enviados: " + String(temperatura));
-  
+  float temperatura = (valor_analogico * 5 * 100) / 1024;
+
   // Convertir la temperatura a formato de bytes y enviarla por I2C
   dtostrf(temperatura, CANTIDAD_BYTES, CANTIDAD_DECIMALES, valor_bytes);
   Wire.write(valor_bytes);
