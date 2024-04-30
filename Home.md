@@ -1,20 +1,18 @@
 # Tabla de contenido
-1. [Introducción](#resumen)
-  1. Sexo
-1. [Introducción](https://github.com/lsofia20/auto-workshop-4/wiki/Introducci%C3%B3n)
-1. [Diseño del circuito](https://github.com/lsofia20/auto-workshop-4/wiki/Dise%C3%B1o-del-circuito)
-1. [Implementación en CODESYS](https://github.com/lsofia20/auto-workshop-4/wiki/Implementaci%C3%B3n-en-CODESYS)
-1. [Implementación en OpenPLC](https://github.com/lsofia20/auto-workshop-4/wiki/Implementaci%C3%B3n-en-OpenPLC)
+1. [Resumen](#resumen)
+1. [Materiales](#materiales)
 
 ***
 
 # Resumen
-Este trabajo detalla el procedimiento seguido para la creación del Workshop 6 del curso de Automatización y Control de Procesos. El propósito principal de este taller es implementar un controlador de dos capas utilizando una configuración maestro-esclavo conectada mediante I2C, donde el esclavo envía periódicamente datos de temperatura capturados por un sensor TMP36 o similar al maestro en un intervalo de tiempo definido. El maestro activa un LED si la temperatura supera los 30°C y, además, se publica la temperatura actual y las alertas en un canal de ThingSpeak, asegurando que el tablero sea capaz de mostrar los datos históricos de la temperatura.
+Este trabajo detalla el procedimiento seguido para la creación del Workshop 6 del curso de Automatización y Control de Procesos. El propósito principal de este taller es implementar un controlador de dos capas utilizando una configuración maestro-esclavo conectada mediante I²C, donde el esclavo envía periódicamente datos de temperatura capturados por un sensor TMP36 o similar al maestro en un intervalo de tiempo definido. El maestro activa un LED si la temperatura supera los 30°C y, además, se publica la temperatura actual y las alertas en un canal de ThingSpeak, asegurando que el tablero sea capaz de mostrar los datos históricos de la temperatura.
 
 La elaboración de este taller estuvo a cargo de Alejandro Buelvas Garcia y Laura Sofia Nuñez Rincon.
 
 # Materiales
-| Columna 1 | Columna 2 | Columna 3 |
+Para los materiales necesarios, se requerían dos tarjetas microcontroladoras, por lo que optamos por utilizar dos placas Arduino. Sin embargo, debido a la falta de disponibilidad de una placa Arduino con módulo de WiFi integrado, se determinó que la transmisión de datos a la nube de ThingSpeak se llevaría a cabo mediante una lectura del puerto serial y un script implementado en Python 3 en un ordenador con conexión a internet, aspecto que será detallado posteriormente. Asimismo, se incorporó un sensor de temperatura tipo LM35 en el diseño del proyecto. Teniendo en cuenta lo anterior, la tabla de materiales sería la siguiente:
+
+| Material | Descripción | Cantidad |
 |-----------|-----------|-----------|
 | Valor 1   | Valor 2   | Valor 3   |
 | Valor 4   | Valor 5   | Valor 6   |
