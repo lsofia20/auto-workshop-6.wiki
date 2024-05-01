@@ -24,20 +24,20 @@ void enviar_datos() {
 En la Figura 2 se muestra una imagen de nuestra solución simulada en Tinkercad.
 
 <div align="center">
-  <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
+  <img src="https://github.com/lsofia20/auto-workshop-6/blob/78382a81cdacf48938456555cbb9ae37bf87480b/media/tinkercad_a.png" width="550"/>
   <p>Figura 2. Simulación de la solución en Tinkercad.</p>
 </div>
 
 En la Figura 3 se presenta una imagen de nuestra solución al ajustar la temperatura del sensor a $`-17 °C`$. Se observa que el LED está apagado, indicando que todo está funcionando correctamente.
 
 <div align="center">
-  <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
+  <img src="https://github.com/lsofia20/auto-workshop-6/blob/78382a81cdacf48938456555cbb9ae37bf87480b/media/tinkercad_b.png" width="550"/>
   <p>Figura 3. Simulación de la solución en Tinkercad al momento de recibir una temperatura menor al limite.</p>
 </div>
 
 Finalmente, en la Figura 4 se muestra una imagen de nuestra solución al ajustar la temperatura del sensor a $`83 °C`$. En esta imagen, el LED está encendido, lo que confirma que nuestra solución estaba funcionando correctamente y nos permitía proceder a su implementación en hardware real.
 
 <div align="center">
-  <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
+  <img src="https://github.com/lsofia20/auto-workshop-6/blob/78382a81cdacf48938456555cbb9ae37bf87480b/media/tinkercad_c.png" width="550"/>
   <p>Figura 3. Simulación de la solución en Tinkercad al momento de recibir una temperatura superior al limite.</p>
 </div>
