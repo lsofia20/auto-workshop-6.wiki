@@ -6,7 +6,7 @@ Para validar nuestra solución antes de la implementación completa, optamos por
 pass
 ```
 
-Finalmente, en la Figura 2 se muestra una imagen de nuestra solución simulada en Tinkercad. En ella, el LED azul está encendido, lo que indica que la temperatura de $`31 °C`$ superaba el límite definido en el código de la tarjeta Maestro. Esto demuestra que nuestra solución estaba funcionando correctamente, lo que nos permitía proceder a su implementación en hardware real.
+Finalmente, en la Figura 2 se muestra una imagen de nuestra solución simulada en Tinkercad. En ella, el LED azul está encendido, lo que indica que la temperatura leída por la tarjeta Esclavo, la cual era de $`31 °C`$, superaba el límite definido en el código de la tarjeta Maestro. Esto demuestra que nuestra solución estaba funcionando correctamente, lo que nos permitía proceder a su implementación en hardware real.
 
 <div align="center">
   <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
