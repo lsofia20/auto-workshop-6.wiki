@@ -1,3 +1,9 @@
+# Tabla de contenido
+1. [Esquemático](#manejo-de-la-tarjeta-esclavo)
+1. [Implementación en hardware](#manejo-de-la-tarjeta-maestro)
+
+***
+
 # Esquemático 
 La Figura 5 muestra el esquemático que se siguió para implementar nuestra solución en hardware real.
 
