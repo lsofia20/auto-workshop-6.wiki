@@ -1,6 +1,6 @@
 # Tabla de contenido
 1. [Esquemático](#esquemático)
-1. [Implementación en hardware](#implementación-en-hardware)
+1. [Implementación en hardware real](#implementación-en-hardware)
 
 ***
 
@@ -12,7 +12,7 @@ La Figura 5 muestra el esquemático que se siguió para implementar nuestra solu
   <p>Figura 5. Esquemático de la solución.</p>
 </div>
 
-# Implementación en hardware
+# Implementación en hardware real
 Ahora bien, la Figura 6 presenta las dos tarjetas Arduino Uno, cada una ejecutando su respectivo código de manera exitosa. Además, se observa una protoboard donde se ha realizado la conexión de un sensor LM35 y un LED.
 
 <div align="center">
