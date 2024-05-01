@@ -32,5 +32,5 @@ El sensor LM35 se ha conectado al pin A0 de la tarjeta Arduino designada como es
 Por último, podemos confirmar que la implementación ha sido exitosa, ya que cada dato recibido por la tarjeta Maestra se puede visualizar a través del canal de ThingSpeak. Este canal nos proporciona acceso a todos los datos históricos generados desde el inicio de la implementación hasta el momento en que se apagó todo el sistema.
 
 <div align="center">
-<a href="https://www.youtube.com/watch?v=PnG4fO5_vU4"><img src="https://github.com/lsofia20/auto-workshop-6/blob/6c878995e8d7aae1d821ba2abb62ace068f0cdff/media/thingspeak.png" width="550"/></a>
+<a href="https://www.youtube.com/watch?v=PnG4fO5_vU4"><img src="https://github.com/lsofia20/auto-workshop-6/blob/6c878995e8d7aae1d821ba2abb62ace068f0cdff/media/thingspeak.png" width="250"/></a>
 </div>
