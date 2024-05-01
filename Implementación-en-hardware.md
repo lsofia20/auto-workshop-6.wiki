@@ -1,6 +1,6 @@
 # Tabla de contenido
 1. [Esquemático](#esquemático)
-1. [Implementación en hardware real](#implementación-en-hardware)
+1. [Implementación en hardware real](#implementación-en-hardware-real)
 
 ***
 
