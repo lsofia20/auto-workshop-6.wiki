@@ -21,9 +21,23 @@ void enviar_datos() {
 }
 ```
 
-Finalmente, en la Figura 2 se muestra una imagen de nuestra solución simulada en Tinkercad. En ella, el LED azul está encendido, lo que indica que la temperatura leída por la tarjeta Esclavo, la cual era de $`31 °C`$, superaba el límite definido en el código de la tarjeta Maestro. Esto demuestra que nuestra solución estaba funcionando correctamente, lo que nos permitía proceder a su implementación en hardware real.
+En la Figura 2 se muestra una imagen de nuestra solución simulada en Tinkercad.
 
 <div align="center">
   <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
   <p>Figura 2. Simulación de la solución en Tinkercad.</p>
+</div>
+
+En la Figura 3 se presenta una imagen de nuestra solución al ajustar la temperatura del sensor a $`-17 °C`$. Se observa que el LED está apagado, indicando que todo está funcionando correctamente.
+
+<div align="center">
+  <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
+  <p>Figura 3. Simulación de la solución en Tinkercad al momento de recibir una temperatura menor al limite.</p>
+</div>
+
+Finalmente, en la Figura 4 se muestra una imagen de nuestra solución al ajustar la temperatura del sensor a $`83 °C`$. En esta imagen, el LED está encendido, lo que confirma que nuestra solución estaba funcionando correctamente y nos permitía proceder a su implementación en hardware real.
+
+<div align="center">
+  <img src="https://github.com/lsofia20/auto-workshop-6/blob/3713f11f6eefc8c4136cfaed6fafb9b3d3321f58/media/tinkercad.png" width="550"/>
+  <p>Figura 3. Simulación de la solución en Tinkercad al momento de recibir una temperatura superior al limite.</p>
 </div>
