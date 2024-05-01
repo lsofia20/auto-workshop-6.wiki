@@ -1,7 +1,7 @@
 # Tabla de contenido
 1. [Esquemático](#esquemático)
 1. [Implementación en hardware real](#implementación-en-hardware-real)
-1. [Datos en ThingSpeak](#implementación-en-hardware-real)
+1. [Datos en ThingSpeak](#datos-en-thingspeak)
 
 ***
 
