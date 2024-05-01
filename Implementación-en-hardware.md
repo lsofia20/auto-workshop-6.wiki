@@ -32,6 +32,11 @@ El sensor LM35 se ha conectado al pin A0 de la tarjeta Arduino designada como es
 Por último, podemos confirmar que la implementación ha sido exitosa, ya que cada dato recibido por la tarjeta Maestra se puede visualizar a través del canal de ThingSpeak. Este canal, identificado con el ID 2526054, nos proporciona acceso a todos los datos históricos generados desde el inicio de la implementación hasta el momento en que se apagó todo el sistema.
 
 <div align="center">
-<a href="https://thingspeak.com/channels/2526054/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&title=Temperatura+del+sensor&type=line&xaxis=Hora&yaxis=Temperatura&yaxismax=26&yaxismin=22"><img src="https://github.com/lsofia20/auto-workshop-6/blob/6c878995e8d7aae1d821ba2abb62ace068f0cdff/media/thingspeak.png" width="325"/></a>
-<p>Figura 8. Datos históricos en ThingSpeak.</p>
+<a href="https://thingspeak.com/channels/2526054/widgets/852376"><img src="https://github.com/lsofia20/auto-workshop-6/blob/df08050ecb49a2963662186a057f79160fa3fe34/media/thingspeak_b.png" width="325"/></a>
+<p>Figura 8. Ultima temperatura registrada en ThingSpeak.</p>
+</div>
+
+<div align="center">
+<a href="https://thingspeak.com/channels/2526054/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&title=Temperatura+del+sensor&type=line&xaxis=Hora&yaxis=Temperatura&yaxismax=26&yaxismin=22"><img src="https://github.com/lsofia20/auto-workshop-6/blob/df08050ecb49a2963662186a057f79160fa3fe34/media/thingspeak_a.png" width="325"/></a>
+<p>Figura 9. Datos históricos en ThingSpeak.</p>
 </div>
