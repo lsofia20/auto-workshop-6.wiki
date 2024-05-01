@@ -8,7 +8,7 @@
 La Figura 5 muestra el esquemático que se siguió para implementar nuestra solución en hardware real.
 
 <div align="center">
-  <img src="https://github.com/lsofia20/auto-workshop-6/blob/689a61cad376b29038aab52a88789597309fb55b/media/esquematico.png" width="550"/>
+  <img src="https://github.com/lsofia20/auto-workshop-6/blob/d3f2df2292d6b31060cb976bcd9ec3a7d07a217b/media/esquematico.png" width="550"/>
   <p>Figura 5. Esquemático de la solución.</p>
 </div>
 
