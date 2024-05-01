@@ -1,5 +1,5 @@
 # Tabla de contenido
-1. [Esquemático](#manejo-de-la-tarjeta-esclavo)
+1. [Esquemático](#esquemático)
 1. [Implementación en hardware](#manejo-de-la-tarjeta-maestro)
 
 ***
