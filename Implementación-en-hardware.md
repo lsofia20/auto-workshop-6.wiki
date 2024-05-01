@@ -1,6 +1,6 @@
 # Tabla de contenido
 1. [Esquemático](#esquemático)
-1. [Implementación en hardware](#manejo-de-la-tarjeta-maestro)
+1. [Implementación en hardware](#implementación-en-hardware)
 
 ***
 
