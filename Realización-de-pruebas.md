@@ -39,5 +39,5 @@ Finalmente, en la Figura 4 se muestra una imagen de nuestra solución al ajustar
 
 <div align="center">
   <img src="https://github.com/lsofia20/auto-workshop-6/blob/78382a81cdacf48938456555cbb9ae37bf87480b/media/tinkercad_c.png" width="550"/>
-  <p>Figura 3. Simulación de la solución en Tinkercad al momento de recibir una temperatura superior al limite.</p>
+  <p>Figura 4. Simulación de la solución en Tinkercad al momento de recibir una temperatura superior al limite.</p>
 </div>
