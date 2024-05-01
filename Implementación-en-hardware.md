@@ -29,4 +29,4 @@ El sensor LM35 se ha conectado al pin A0 de la tarjeta Arduino designada como es
 </div>
 
 # Datos en ThingSpeak
-<iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/2526054/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&title=Temperatura+del+sensor&type=line&xaxis=Hora&yaxis=Temperatura&yaxismax=26&yaxismin=22"></iframe>
+[![Title](https://github.com/lsofia20/auto-workshop-6/blob/78382a81cdacf48938456555cbb9ae37bf87480b/media/hardware_b.png)](https://thingspeak.com/channels/2526054/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&title=Temperatura+del+sensor&type=line&xaxis=Hora&yaxis=Temperatura&yaxismax=26&yaxismin=22)
